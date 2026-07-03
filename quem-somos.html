@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Somos - Café & Torra</title>
+    <meta name="description" content="Conheça a história da Café & Torra, nossa paixão por cafés especiais e o compromisso com qualidade e transparência.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero {
+            background: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            border-radius: var(--radius);
+            margin: 30px 0;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .about-content h2 {
+            margin: 30px 0 15px;
+            color: var(--primary);
+        }
+        .team-photo {
+            width: 100%;
+            border-radius: var(--radius);
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+            <span><i class="fas fa-undo-alt"></i> Troca e devolução em até 30 dias</span>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar cafés...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link"><i class="fas fa-user"></i><span>Minha conta</span></a>
+                <a href="index.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span>Carrinho</span></a>
+            </div>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#">Café em Grãos</a></li>
+                <li><a href="#">Acessórios</a></li>
+                <li><a href="#">Assinaturas</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="blog.html">Blog do Café</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="about-hero">
+            <h1>Nossa história começa com um grão</h1>
+        </div>
+        <div class="about-content">
+            <p>A <strong>Café & Torra</strong> nasceu do encontro entre a tradição das fazendas mineiras e a vontade de levar cafés especiais para a mesa de todos. Tudo começou em 2018, quando nosso fundador, Pedro Barista, visitou a Fazenda Santa Helena e se encantou com o cuidado artesanal que transforma cada grão em uma experiência única.</p>
+
+            <h2>Missão</h2>
+            <p>Conectar produtores apaixonados a consumidores exigentes, garantindo qualidade, rastreabilidade e um atendimento que faz você se sentir em uma cafeteria acolhedora, mesmo estando em casa.</p>
+
+            <h2>Valores</h2>
+            <ul>
+                <li><strong>Transparência total:</strong> você sabe de onde vem cada lote, quem produziu e como foi torrado.</li>
+                <li><strong>Sustentabilidade:</strong> apoiamos práticas agrícolas regenerativas e embalagens 100% recicláveis.</li>
+                <li><strong>Paixão pelo café:</strong> nossa equipe é treinada por especialistas e está sempre pronta para ajudar.</li>
+                <li><strong>Confiança:</strong> oferecemos garantia de satisfação e segurança em todas as etapas da compra.</li>
+            </ul>
+
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Nossa equipe na torrefação" class="team-photo">
+
+            <h2>Da torra ao seu ritual</h2>
+            <p>Trabalhamos com micro lotes selecionados, torrados em pequena escala para garantir frescor. Cada café é avaliado por nossos Q-Graders, e as notas sensoriais são descritas com honestidade – sem exageros. Assim, você descobre exatamente o que esperar da sua xícara.</p>
+
+            <p>Hoje, a Café & Torra atende milhares de clientes em todo o Brasil, sempre com o mesmo carinho do primeiro dia. Seja bem-vindo à nossa família cafeeira!</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4><i class="fas fa-mug-hot"></i> Café & Torra</h4>
+                <p>Sua cafeteria online de confiança.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul>
+                    <li><a href="conta.html">Minha conta</a></li>
+                    <li><a href="pedidos.html">Meus pedidos</a></li>
+                    <li><a href="rastreio.html">Rastrear entrega</a></li>
+                    <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="quem-somos.html">Quem somos</a></li>
+                    <li><a href="blog.html">Blog do café</a></li>
+                    <li><a href="privacidade.html">Política de privacidade</a></li>
+                    <li><a href="trocas.html">Trocas e devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Receba novidades</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu e-mail">
+                    <button class="btn btn-primary">Assinar</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+</body>
+</html>

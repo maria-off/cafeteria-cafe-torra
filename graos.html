@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café em Grãos - Café & Torra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+            <span><i class="fas fa-undo-alt"></i> Troca e devolução em até 30 dias</span>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="search-bar"><input type="text" placeholder="Buscar cafés..."><button><i class="fas fa-search"></i></button></div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link"><i class="fas fa-user"></i><span>Minha conta</span></a>
+                <button id="cart-toggle" class="icon-link cart-icon"><i class="fas fa-shopping-cart"></i><span id="cart-count-badge" class="cart-badge">0</span><span>Carrinho</span></button>
+            </div>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="graos.html" class="active">Café em Grãos</a></li>
+                <li><a href="moido.html">Café Moído</a></li>
+                <li><a href="capsulas.html">Cápsulas</a></li>
+                <li><a href="acessorios.html">Acessórios</a></li>
+                <li><a href="assinaturas.html">Assinaturas</a></li>
+                <li><a href="kits.html">Kits Presente</a></li>
+                <li><a href="blog.html">Blog do Café</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container featured-products" style="padding-top:50px;">
+        <h1 class="section-title">Café em Grãos</h1>
+        <div class="product-grid">
+            <!-- Produto 1 -->
+            <article class="product-card" data-id="1" data-name="Café Bourbon Amarelo" data-price="39.90" data-img="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Café Bourbon Amarelo">
+                    <span class="badge">Mais vendido</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Grãos</span>
+                    <h3>Café Bourbon Amarelo</h3>
+                    <p>Notas de caramelo e chocolate, torra média</p>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(128)</span></div>
+                    <div class="product-price"><span class="price">R$ 39,90</span><span class="installments">ou 3x R$ 13,30</span></div>
+                    <button class="btn btn-add-cart"><i class="fas fa-shopping-bag"></i> Adicionar</button>
+                    <a href="produto.html?id=1" class="btn-ver-produto">Ver produto completo</a>
+                </div>
+            </article>
+            <!-- Produto 2 -->
+            <article class="product-card" data-id="2" data-name="Café Catuaí Vermelho" data-price="34.50" data-img="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Café Catuaí"></div>
+                <div class="product-info">
+                    <span class="product-category">Grãos</span>
+                    <h3>Café Catuaí Vermelho</h3>
+                    <p>Encorpado, finalização adocicada</p>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(89)</span></div>
+                    <div class="product-price"><span class="price">R$ 34,50</span></div>
+                    <button class="btn btn-add-cart"><i class="fas fa-shopping-bag"></i> Adicionar</button>
+                    <a href="produto.html?id=2" class="btn-ver-produto">Ver produto completo</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Carrinho offcanvas (igual ao index) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-offcanvas" id="cart-offcanvas">
+        <div class="cart-header"><h3>Seu Carrinho</h3><button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button></div>
+        <div class="cart-items" id="cart-items"><p class="cart-empty">Seu carrinho está vazio.</p></div>
+        <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total-price">R$ 0,00</span></div><button class="btn btn-primary" style="width:100%;">Finalizar compra</button></div>
+    </aside>
+
+    <div class="chat-widget"><i class="fab fa-whatsapp"></i><span>Precisa de ajuda?</span></div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about"><h4><i class="fas fa-mug-hot"></i> Café & Torra</h4><p>Sua cafeteria online de confiança.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/maria_oficial077" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5543999373302?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s!" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul><li><a href="conta.html">Minha conta</a></li><li><a href="pedidos.html">Meus pedidos</a></li><li><a href="rastreio.html">Rastrear entrega</a></li><li><a href="fidelidade.html">Programa de fidelidade</a></li></ul>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul><li><a href="quem-somos.html">Quem somos</a></li><li><a href="blog.html">Blog do café</a></li><li><a href="privacidade.html">Política de privacidade</a></li><li><a href="trocas.html">Trocas e devoluções</a></li></ul>
+            </div>
+            <div class="footer-newsletter"><h4>Receba novidades</h4><form class="newsletter-form"><input type="email" placeholder="Seu e-mail"><button class="btn btn-primary">Assinar</button></form></div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+
+    <script>
+        // Carrinho offcanvas (mesmo script do index)
+        const cart = [];
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartOffcanvas = document.getElementById('cart-offcanvas');
+        const closeCart = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartCountBadge = document.getElementById('cart-count-badge');
+
+        function openCart() { cartOverlay.classList.add('active'); cartOffcanvas.classList.add('active'); }
+        function closeCartFn() { cartOverlay.classList.remove('active'); cartOffcanvas.classList.remove('active'); }
+        cartToggle.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartFn);
+        cartOverlay.addEventListener('click', closeCartFn);
+
+        function updateCartUI() {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+                cartTotalPrice.textContent = 'R$ 0,00';
+                cartCountBadge.textContent = '0';
+            } else {
+                let html = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    html += `<div class="cart-item"><img src="${item.img}" alt="${item.name}"><div class="cart-item-details"><h4>${item.name}</h4><span class="cart-item-price">R$ ${item.price.toFixed(2)} x ${item.qty}</span></div><button class="cart-item-remove" data-index="${index}"><i class="fas fa-trash-alt"></i></button></div>`;
+                });
+                cartItemsContainer.innerHTML = html;
+                cartTotalPrice.textContent = `R$ ${total.toFixed(2)}`;
+                cartCountBadge.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = e.currentTarget.dataset.index;
+                        cart.splice(idx, 1);
+                        updateCartUI();
+                    });
+                });
+            }
+        }
+
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const price = parseFloat(card.dataset.price);
+                const img = card.dataset.img;
+                const existing = cart.find(item => item.id === id);
+                if (existing) { existing.qty += 1; } else { cart.push({ id, name, price, img, qty: 1 }); }
+                updateCartUI();
+                openCart();
+            });
+        });
+        updateCartUI();
+    </script>
+</body>
+</html>

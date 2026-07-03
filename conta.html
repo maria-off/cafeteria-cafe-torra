@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Café & Torra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Splash Screen - Tela cheia com logo */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .splash-logo {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        .splash-logo i {
+            color: var(--accent);
+            font-size: 4rem;
+        }
+        .splash-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-mid);
+            margin-top: 10px;
+            text-align: center;
+            max-width: 400px;
+        }
+        .splash-timer {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: var(--text-light);
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+            <span><i class="fas fa-undo-alt"></i> Troca e devolução em até 30 dias</span>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar no site...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link" title="Minha conta"><i class="fas fa-user"></i><span>Minha conta</span></a>
+                <button id="cart-toggle" class="icon-link cart-icon" title="Carrinho">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count-badge" class="cart-badge">0</span>
+                    <span>Carrinho</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="graos.html">Café em Grãos</a></li>
+                <li><a href="moido.html">Café Moído</a></li>
+                <li><a href="capsulas.html">Cápsulas</a></li>
+                <li><a href="acessorios.html">Acessórios</a></li>
+                <li><a href="assinaturas.html">Assinaturas</a></li>
+                <li><a href="kits.html">Kits Presente</a></li>
+                <li><a href="blog.html">Blog do Café</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="account-container">
+            <div class="account-tabs">
+                <div class="account-tab active" data-tab="login">Entrar</div>
+                <div class="account-tab" data-tab="register">Criar conta</div>
+            </div>
+            <form class="account-form active" id="login-form">
+                <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" placeholder="Sua senha" required></div>
+                <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+                <p style="text-align:center; margin-top:15px;"><a href="#">Esqueci minha senha</a></p>
+            </form>
+            <form class="account-form" id="register-form">
+                <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome" required></div>
+                <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com" required></div>
+                <div class="form-group"><label>Senha</label><input type="password" placeholder="Crie uma senha" required></div>
+                <div class="form-group"><label>Confirmar senha</label><input type="password" placeholder="Repita a senha" required></div>
+                <button type="submit" class="btn btn-primary btn-full">Criar conta</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Carrinho offcanvas (atalho) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-offcanvas" id="cart-offcanvas">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><span id="cart-total-price">R$ 0,00</span></div>
+            <a href="carrinho.html" class="btn btn-primary" style="width:100%;">Ver carrinho completo</a>
+        </div>
+    </aside>
+    <div class="chat-widget"><i class="fab fa-whatsapp"></i><span>Precisa de ajuda?</span></div>
+
+    <!-- Splash Screen (oculta por padrão) -->
+    <div class="splash-screen" id="splash-screen" style="display:none;">
+        <div class="splash-logo">
+            <i class="fas fa-mug-hot"></i>
+            Café & Torra
+        </div>
+        <p class="splash-subtitle">Autenticando... aguarde enquanto preparamos sua experiência.</p>
+        <div class="splash-timer" id="splash-timer">Redirecionando em 5:00</div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about"><h4><i class="fas fa-mug-hot"></i> Café & Torra</h4><p>Sua cafeteria online de confiança.</p><div class="footer-social"><a href="https://instagram.com/maria_oficial077" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://wa.me/5543999373302?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s!" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+            <div class="footer-links"><h4>Links úteis</h4><ul><li><a href="conta.html">Minha conta</a></li><li><a href="pedidos.html">Meus pedidos</a></li><li><a href="rastreio.html">Rastrear entrega</a></li><li><a href="fidelidade.html">Programa de fidelidade</a></li></ul></div>
+            <div class="footer-links"><h4>Institucional</h4><ul><li><a href="quem-somos.html">Quem somos</a></li><li><a href="blog.html">Blog do café</a></li><li><a href="privacidade.html">Política de privacidade</a></li><li><a href="trocas.html">Trocas e devoluções</a></li></ul></div>
+            <div class="footer-newsletter"><h4>Receba novidades</h4><form class="newsletter-form"><input type="email" placeholder="Seu e-mail"><button class="btn btn-primary">Assinar</button></form></div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+
+    <script>
+        // Tabs login/register
+        const tabs = document.querySelectorAll('.account-tab');
+        const forms = document.querySelectorAll('.account-form');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                forms.forEach(f => f.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + '-form').classList.add('active');
+            });
+        });
+
+        // Splash screen ao submeter qualquer formulário
+        const splash = document.getElementById('splash-screen');
+        const timerEl = document.getElementById('splash-timer');
+
+        function startCountdown(seconds, callback) {
+            let remaining = seconds;
+            const updateTimer = () => {
+                const min = Math.floor(remaining / 60);
+                const sec = remaining % 60;
+                timerEl.textContent = `Redirecionando em ${min}:${sec.toString().padStart(2, '0')}`;
+                if (remaining <= 0) {
+                    callback();
+                } else {
+                    remaining--;
+                    setTimeout(updateTimer, 1000);
+                }
+            };
+            updateTimer();
+        }
+
+        document.querySelectorAll('form').forEach(f => {
+            f.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Exibe splash
+                splash.style.display = 'flex';
+                // 5 minutos = 300 segundos
+                startCountdown(300, () => {
+                    splash.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 500); // pequeno delay para a transição
+                });
+            });
+        });
+
+        // Carrinho offcanvas (compartilhado)
+        const cart = [];
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartOffcanvas = document.getElementById('cart-offcanvas');
+        const closeCart = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartCountBadge = document.getElementById('cart-count-badge');
+
+        function openCart() { cartOverlay.classList.add('active'); cartOffcanvas.classList.add('active'); }
+        function closeCartFn() { cartOverlay.classList.remove('active'); cartOffcanvas.classList.remove('active'); }
+        cartToggle.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartFn);
+        cartOverlay.addEventListener('click', closeCartFn);
+
+        function updateCartUI() {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+                cartTotalPrice.textContent = 'R$ 0,00';
+                cartCountBadge.textContent = '0';
+            } else {
+                let html = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    html += `<div class="cart-item"><img src="${item.img}" alt="${item.name}"><div class="cart-item-details"><h4>${item.name}</h4><span class="cart-item-price">R$ ${item.price.toFixed(2)} x ${item.qty}</span></div><button class="cart-item-remove" data-index="${index}"><i class="fas fa-trash-alt"></i></button></div>`;
+                });
+                cartItemsContainer.innerHTML = html;
+                cartTotalPrice.textContent = `R$ ${total.toFixed(2)}`;
+                cartCountBadge.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = e.currentTarget.dataset.index;
+                        cart.splice(idx, 1);
+                        updateCartUI();
+                    });
+                });
+            }
+        }
+        updateCartUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog do Café - Café & Torra</title>
+    <meta name="description" content="Dicas, receitas, curiosidades e tudo sobre o universo do café especial. Acompanhe o blog da Café & Torra.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .blog-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .blog-card:hover { transform: translateY(-5px); }
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-card-content {
+            padding: 20px;
+        }
+        .blog-card-content h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 10px;
+        }
+        .blog-card-content p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            margin-bottom: 15px;
+        }
+        .blog-card-content .btn-outline {
+            font-size: 0.9rem;
+            padding: 8px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="search-bar"><input type="text" placeholder="Buscar no blog..."><button><i class="fas fa-search"></i></button></div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link"><i class="fas fa-user"></i><span>Minha conta</span></a>
+                <a href="index.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span>Carrinho</span></a>
+            </div>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#">Café em Grãos</a></li>
+                <li><a href="#">Acessórios</a></li>
+                <li><a href="blog.html" class="active">Blog do Café</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title" style="margin-top:40px;">Blog do Café</h1>
+        <p style="text-align:center; max-width:600px; margin:0 auto 30px;">Descubra receitas, métodos de preparo, histórias de produtores e as últimas novidades do universo dos cafés especiais.</p>
+
+        <div class="blog-grid">
+            <!-- Artigo 1 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Métodos de preparo">
+                <div class="blog-card-content">
+                    <h3>Guia definitivo: qual o melhor método para seu café?</h3>
+                    <p>Prensa francesa, coado, espresso ou Moka? Entenda as diferenças e escolha o preparo ideal para cada tipo de grão.</p>
+                    <a href="#" class="btn btn-outline">Ler artigo</a>
+                </div>
+            </article>
+            <!-- Artigo 2 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Receita com café">
+                <div class="blog-card-content">
+                    <h3>Receita: bolo de café com ganache de chocolate</h3>
+                    <p>Uma sobremesa irresistível que realça as notas de caramelo do Bourbon Amarelo. Fácil de fazer!</p>
+                    <a href="#" class="btn btn-outline">Ler artigo</a>
+                </div>
+            </article>
+            <!-- Artigo 3 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Torra artesanal">
+                <div class="blog-card-content">
+                    <h3>Os segredos da torra artesanal: entrevista com nosso mestre de torra</h3>
+                    <p>Como pequenos ajustes de temperatura transformam o sabor do café. Conversamos com o responsável pela nossa torrefação.</p>
+                    <a href="#" class="btn btn-outline">Ler artigo</a>
+                </div>
+            </article>
+            <!-- Artigo 4 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café e saúde">
+                <div class="blog-card-content">
+                    <h3>Café especial faz bem? O que a ciência diz</h3>
+                    <p>Antioxidantes, benefícios cognitivos e a diferença entre o café commodity e os especiais. Esclareça mitos.</p>
+                    <a href="#" class="btn btn-outline">Ler artigo</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about"><h4><i class="fas fa-mug-hot"></i> Café & Torra</h4><p>Sua cafeteria online de confiança.</p></div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul>
+                    <li><a href="conta.html">Minha conta</a></li>
+                    <li><a href="pedidos.html">Meus pedidos</a></li>
+                    <li><a href="rastreio.html">Rastrear entrega</a></li>
+                    <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="quem-somos.html">Quem somos</a></li>
+                    <li><a href="blog.html">Blog do café</a></li>
+                    <li><a href="privacidade.html">Política de privacidade</a></li>
+                    <li><a href="trocas.html">Trocas e devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Receba novidades</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu e-mail">
+                    <button class="btn btn-primary">Assinar</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+</body>
+</html>

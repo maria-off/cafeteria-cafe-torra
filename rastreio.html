@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastrear Entrega - Café & Torra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tracking-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .tracking-input {
+            display: flex;
+            margin: 25px 0;
+        }
+        .tracking-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+        .tracking-input button {
+            border-radius: 0 8px 8px 0;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+        }
+        .tracking-result {
+            margin-top: 20px;
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .timeline {
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+            list-style: none;
+        }
+        .timeline li {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .timeline li::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: -26px;
+            top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container"><span><i class="fas fa-shield-alt"></i> Compra 100% segura</span></div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link"><i class="fas fa-user"></i><span>Minha conta</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="tracking-container">
+            <h2 class="section-title">Rastrear entrega</h2>
+            <form id="tracking-form">
+                <div class="tracking-input">
+                    <input type="text" id="tracking-code" placeholder="Código de rastreio (ex: BR1234567890)" required>
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+            <div class="tracking-result" id="tracking-result" style="display:none;">
+                <h4>Status: <span id="status-text">Em trânsito</span></h4>
+                <ul class="timeline" id="timeline-events">
+                    <!-- preenchido via JS -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about"><h4><i class="fas fa-mug-hot"></i> Café & Torra</h4></div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul>
+                    <li><a href="conta.html">Minha conta</a></li>
+                    <li><a href="pedidos.html">Meus pedidos</a></li>
+                    <li><a href="rastreio.html">Rastrear entrega</a></li>
+                    <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+
+    <script>
+        // Simulação de rastreio
+        document.getElementById('tracking-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            const code = document.getElementById('tracking-code').value.trim();
+            if(code) {
+                const resultDiv = document.getElementById('tracking-result');
+                resultDiv.style.display = 'block';
+                document.getElementById('status-text').textContent = 'Em trânsito';
+                document.getElementById('timeline-events').innerHTML = `
+                    <li>Objeto postado - 10/06/2026</li>
+                    <li>Em transporte - 11/06/2026</li>
+                    <li>Saiu para entrega - 14/06/2026</li>
+                    <li style="color:var(--green);"><strong>Previsão de entrega: 15/06/2026</strong></li>
+                `;
+            }
+        });
+        // Pré‑preenchimento via URL
+        const params = new URLSearchParams(window.location.search);
+        const cod = params.get('codigo');
+        if(cod) {
+            document.getElementById('tracking-code').value = cod;
+            document.getElementById('tracking-form').dispatchEvent(new Event('submit'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo à Café & Torra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <!-- Aproveita as variáveis do seu CSS principal -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #FDF8F2; /* tom de fundo quente */
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .splash-container {
+            animation: fadeIn 1.5s ease;
+        }
+        .splash-logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.5rem;
+            color: #6F4E37; /* marrom café */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        .splash-logo i {
+            color: #D4A76A; /* dourado */
+            font-size: 4rem;
+        }
+        .splash-subtitle {
+            font-size: 1.2rem;
+            color: #5C4A3A;
+            margin-top: 10px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .splash-timer {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #7A6858;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: inline-block;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container">
+        <div class="splash-logo">
+            <i class="fas fa-mug-hot"></i>
+            Café & Torra
+        </div>
+        <p class="splash-subtitle">Preparando uma experiência única em cafés especiais...</p>
+        <div class="splash-timer" id="splash-timer">Redirecionando em 1:00</div>
+    </div>
+
+    <script>
+        const timerEl = document.getElementById('splash-timer');
+        let remaining = 5; // 1 minuto = 60 segundos
+
+        function updateTimer() {
+            const min = Math.floor(remaining / 60);
+            const sec = remaining % 60;
+            timerEl.textContent = `Redirecionando em ${min}:${sec.toString().padStart(2, '0')}`;
+            if (remaining <= 0) {
+                window.location.href = 'index.html';
+            } else {
+                remaining--;
+                setTimeout(updateTimer, 1000);
+            }
+        }
+
+        updateTimer();
+    </script>
+</body>
+</html>

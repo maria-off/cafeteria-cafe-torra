@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café & Torra - Sua cafeteria online de confiança</title>
+    <meta name="description" content="Compre cafés especiais, acessórios e assinaturas. Compra segura, entrega rápida e a experiência de uma cafeteria de verdade.">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Seu CSS separado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra superior de confiança -->
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+            <span><i class="fas fa-undo-alt"></i> Troca e devolução em até 30 dias</span>
+            <span><i class="fas fa-lock"></i> Seus dados protegidos</span>
+        </div>
+    </div>
+
+    <!-- Cabeçalho principal -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a>
+            </div>
+            
+            <!-- Barra de busca -->
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar cafés, acessórios..." aria-label="Buscar produtos">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- Ícones de usuário e carrinho -->
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link" title="Minha conta"><i class="fas fa-user"></i> <span>Minha conta</span></a>
+                <button id="cart-toggle" class="icon-link cart-icon" title="Carrinho">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count-badge" class="cart-badge">0</span>
+                    <span>Carrinho</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação principal -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="graos.html">Café em Grãos</a></li>
+                <li><a href="moido.html">Café Moído</a></li>
+                <li><a href="capsulas.html">Cápsulas</a></li>
+                <li><a href="acessorios.html">Acessórios</a></li>
+                <li><a href="assinaturas.html">Assinaturas</a></li>
+                <li><a href="kits.html">Kits Presente</a></li>
+                <li><a href="blog.html">Blog do Café</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner principal -->
+    <section class="hero-banner">
+        <div class="container">
+            <div class="hero-text">
+                <h1>O café que transforma seu ritual em prazer</h1>
+                <p>Grãos selecionados, torra artesanal e entrega na sua casa. Experimente a qualidade de uma cafeteria de verdade, com a confiança que você merece.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Ver produtos</a>
+                    <a href="#" class="btn btn-outline">Assinar clube do café</a>
+                </div>
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span>+2.000 avaliações positivas</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café artesanal sendo preparado" width="600" height="400">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Produtos em Destaque -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Nossos cafés mais amados</h2>
+            <div class="product-grid">
+                <!-- Produto 1 -->
+                <article class="product-card" data-id="1" data-name="Café Bourbon Amarelo" data-price="39.90" data-img="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Café Bourbon Amarelo" width="400" height="300">
+                        <span class="badge">Mais vendido</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Grãos</span>
+                        <h3>Café Bourbon Amarelo</h3>
+                        <p>Notas de caramelo e chocolate, torra média</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(128)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">R$ 39,90</span>
+                            <span class="installments">ou 3x R$ 13,30</span>
+                        </div>
+                        <button class="btn btn-add-cart"><i class="fas fa-shopping-bag"></i> Adicionar</button>
+                    </div>
+                </article>
+
+                <!-- Produto 2 -->
+                <article class="product-card" data-id="2" data-name="Café Catuaí Vermelho" data-price="34.50" data-img="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Café Catuaí" width="400" height="300">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Grãos</span>
+                        <h3>Café Catuaí Vermelho</h3>
+                        <p>Encorpado, com finalização adocicada</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>(89)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">R$ 34,50</span>
+                        </div>
+                        <button class="btn btn-add-cart"><i class="fas fa-shopping-bag"></i> Adicionar</button>
+                    </div>
+                </article>
+
+                <!-- Produto 3 -->
+                <article class="product-card" data-id="3" data-name="Kit Prensa Francesa + Café" data-price="89.90" data-img="https://images.unsplash.com/photo-1587080413959-06b859fb107d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587080413959-06b859fb107d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Combo Prensa Francesa" width="400" height="300">
+                        <span class="badge">Kit</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Acessórios</span>
+                        <h3>Kit Prensa Francesa + Café</h3>
+                        <p>Prensa 600ml + 250g café especial</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(54)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">R$ 89,90</span>
+                            <span class="old-price">R$ 109,90</span>
+                        </div>
+                        <button class="btn btn-add-cart"><i class="fas fa-shopping-bag"></i> Adicionar</button>
+                    </div>
+                </article>
+
+                <!-- Produto 4 -->
+                <article class="product-card" data-id="4" data-name="Clube Café do Mês" data-price="49.90" data-img="https://images.unsplash.com/photo-1541167760496-1628856ab772?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Assinatura Café do Mês" width="400" height="300">
+                        <span class="badge badge-subscription">Assinatura</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Clube</span>
+                        <h3>Clube Café do Mês</h3>
+                        <p>Receba um café exclusivo todo mês</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(212)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">R$ 49,90<span class="per-month">/mês</span></span>
+                        </div>
+                        <button class="btn btn-add-cart">Assinar</button>
+                    </div>
+                </article>
+            </div>
+            <div class="see-all">
+                <a href="#" class="btn btn-outline">Ver todos os produtos <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais de confiança -->
+    <section class="trust-features">
+        <div class="container">
+            <h2 class="section-title">Por que comprar na Café & Torra</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-coffee"></i>
+                    <h3>Curadoria especial</h3>
+                    <p>Selecionamos apenas grãos acima de 84 pontos, direto do produtor.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lock"></i>
+                    <h3>Pagamento seguro</h3>
+                    <p>Ambiente criptografado, Pix, cartão e mais. Seus dados protegidos.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>Entrega rápida</h3>
+                    <p>Despachamos em 24h, com código de rastreio e seguro de entrega.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Garantia de satisfação</h3>
+                    <p>Não gostou? Devolvemos seu dinheiro em até 30 dias, sem burocracia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">A opinião de quem já confia na gente</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente Ana" class="avatar" width="60" height="60">
+                    <div class="testimonial-content">
+                        <p>"Qualidade impressionante! O café veio fresquinho, torrado há menos de uma semana. A experiência de compra é muito profissional."</p>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <strong>Ana Silva</strong>
+                        <span>Compradora verificada</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente Carlos" class="avatar" width="60" height="60">
+                    <div class="testimonial-content">
+                        <p>"Assino o clube e todo mês descubro um café novo. A curadoria é incrível e o site é muito fácil de usar. Recomendo!"</p>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <strong>Carlos Mendes</strong>
+                        <span>Assinante desde 2023</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente Juliana" class="avatar" width="60" height="60">
+                    <div class="testimonial-content">
+                        <p>"Tive uma dúvida sobre a moagem e o atendimento via WhatsApp foi super rápido. Ganharam uma cliente fiel. Segurança nota 10!"</p>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <strong>Juliana Costa</strong>
+                        <span>Compradora verificada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4><i class="fas fa-mug-hot"></i> Café & Torra</h4>
+                <p>Sua cafeteria online de confiança. Levamos a experiência do café especial até você, com transparência e segurança.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/maria_oficial077" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5543999373302?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s!" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul>
+                    <li><a href="conta.html">Minha conta</a></li>
+                    <li><a href="pedidos.html">Meus pedidos</a></li>
+                    <li><a href="rastreio.html">Rastrear entrega</a></li>
+                    <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="quem-somos.html">Quem somos</a></li>
+                    <li><a href="blog.html">Blog do café</a></li>
+                    <li><a href="privacidade.html">Política de privacidade</a></li>
+                    <li><a href="trocas.html">Trocas e devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Receba ofertas e novidades</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" aria-label="E-mail para newsletter">
+                    <button type="submit" class="btn btn-primary">Assinar</button>
+                </form>
+                <div class="security-seals">
+                    <i class="fas fa-lock"></i> Ambiente seguro SSL
+                    <br>
+                    <span>Pagamento processado por Mercado Pago</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Café & Torra - Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+                <img src="https://via.placeholder.com/200x30?text=Mercado+Pago+%2B+SSL" alt="Métodos de pagamento seguros" width="200" height="30">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrinho offcanvas -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-offcanvas" id="cart-offcanvas">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <a href="carrinho.html" class="btn btn-primary" style="width:100%;">Ver carrinho completo</a>
+        </div>
+    </aside>
+
+    <!-- Modal de adição rápida -->
+    <div class="modal-overlay" id="product-modal-overlay"></div>
+    <div id="product-modal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; width:90%; max-width:400px; border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,0.2); z-index:2001; padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="font-family:'Playfair Display', serif; color:#6F4E37;">Adicionar produto</h3>
+            <button id="modal-close" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <div style="display:flex; gap:15px; align-items:center; margin-bottom:20px;">
+            <img id="modal-img" src="" alt="" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
+            <div>
+                <h4 id="modal-name"></h4>
+                <p id="modal-price" style="font-weight:700; color:#6F4E37;"></p>
+            </div>
+        </div>
+        <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:20px;">
+            <button id="modal-qty-minus" style="width:40px; height:40px; border:2px solid #ddd; background:white; border-radius:8px; font-size:1.2rem;">-</button>
+            <input id="modal-qty" type="number" value="1" min="1" max="10" readonly style="width:60px; text-align:center; border:2px solid #ddd; border-radius:8px; padding:5px;">
+            <button id="modal-qty-plus" style="width:40px; height:40px; border:2px solid #ddd; background:white; border-radius:8px; font-size:1.2rem;">+</button>
+        </div>
+        <button id="modal-confirm" class="btn btn-primary" style="width:100%;"><i class="fas fa-check"></i> Confirmar e adicionar</button>
+    </div>
+
+    <!-- Chat de atendimento FUNCIONAL -->
+    <a href="https://wa.me/5543999373302?text=Ol%C3%A1%2C%20preciso%20de%20ajuda!" target="_blank" rel="noopener" class="chat-widget" style="text-decoration:none;">
+        <i class="fab fa-whatsapp"></i>
+        <span>Precisa de ajuda?</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

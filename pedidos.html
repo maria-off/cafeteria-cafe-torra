@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos - Café & Torra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .orders-container {
+            max-width: 800px;
+            margin: 60px auto;
+        }
+        .order-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .order-id {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .order-status {
+            background: #E8F5E9;
+            color: var(--green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .order-items {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+        .order-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        .order-total {
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .btn-track {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="trust-bar">
+        <div class="container">
+            <span><i class="fas fa-shield-alt"></i> Compra 100% segura</span>
+            <span><i class="fas fa-truck"></i> Frete grátis a partir de R$ 149</span>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><i class="fas fa-mug-hot"></i> Café & Torra</a></div>
+            <div class="header-icons">
+                <a href="conta.html" class="icon-link"><i class="fas fa-user"></i><span>Minha conta</span></a>
+                <a href="index.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span>Carrinho</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container orders-container">
+        <h1 class="section-title">Meus Pedidos</h1>
+        
+        <!-- Pedido exemplo 1 -->
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">#CFT-2026-0042</span>
+                <span class="order-status">Entregue</span>
+            </div>
+            <ul class="order-items">
+                <li><span>Café Bourbon Amarelo (250g)</span><span>R$ 39,90</span></li>
+                <li><span>Kit Prensa Francesa</span><span>R$ 89,90</span></li>
+            </ul>
+            <div class="order-total">Total: R$ 129,80</div>
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                <small>Pedido em 10/06/2026</small>
+                <a href="rastreio.html?codigo=BR1234567890" class="btn-track"><i class="fas fa-search"></i> Rastrear</a>
+            </div>
+        </div>
+
+        <!-- Pedido exemplo 2 -->
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">#CFT-2026-0038</span>
+                <span class="order-status">Em trânsito</span>
+            </div>
+            <ul class="order-items">
+                <li><span>Clube Café do Mês (assinatura)</span><span>R$ 49,90/mês</span></li>
+            </ul>
+            <div class="order-total">Total: R$ 49,90</div>
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                <small>Pedido em 01/06/2026</small>
+                <a href="rastreio.html?codigo=BR0987654321" class="btn-track"><i class="fas fa-search"></i> Rastrear</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about"><h4><i class="fas fa-mug-hot"></i> Café & Torra</h4><p>Sua cafeteria online de confiança.</p></div>
+            <div class="footer-links">
+                <h4>Links úteis</h4>
+                <ul>
+                    <li><a href="conta.html">Minha conta</a></li>
+                    <li><a href="pedidos.html">Meus pedidos</a></li>
+                    <li><a href="rastreio.html">Rastrear entrega</a></li>
+                    <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Café & Torra</p></div></div>
+    </footer>
+</body>
+</html>
